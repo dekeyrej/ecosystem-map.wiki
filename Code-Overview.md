@@ -26,7 +26,7 @@
       - KubeVault - _AES-256 encrypted_ secrets are stored as Kubernetes Secrets. Using HashiCorp Vault Kubernetes-authorization, Vault Transit Decryption-as-a-Service is applied to the ciphertext to return the secrets
    3. [DataSourceLib](https://github.com/dekeyrej/datasource) - Originally intended to provide consistent microservice behavior across various database types - PostgreSQL, MongoDB, and SQLite (now really just focused on PostgreSQL). Encapsulates connection, reading and writing records structured for the ecosystem.
 3. [Microservices](https://github.com/dekeyrej/microservicematrix) - each is a subclass of serverpage, providing (bool) prod, (int) period, (dict) secretcfg, and (dict) secretdef on initialization. ServerPage handles the common plumbing, leaving the microservice subclass responsible for overriding the 'Update' method with the API URL to EXTRACT data from its datasource, and the specific TRANSFORM logic, and then handing the LOAD function back to the base class (which also handles publishing notifications on the Redis 'update' channel.
-4. [Matrix Client](https://github.com/dekeyrej/matrixclient) - as the consumer of the microservice data, the client establishes the connections to the database and Redis. The database connection is shared by the instances of DisplayPage (one for each display type). On initialization, each displaypage instance fetched its associated data from the datasource connection updating its internal state. At this point the MatrixClient reads the display configuration from the datasource, writes a 'startup' record to the datasource, and begins cycling through the display types (as defined in the display config).  To keep the data refreshed, the client subscribes to the Redis 'update' channel, and calls each displaypage instance when new data is posted for its data type.
+4. [Matrix Client](https://github.com/dekeyrej/matrixclient) - as the consumer of the microservice data, the client establishes the connections to the database and Redis. The database connection is shared by the instances of DisplayPage (one for each display type). On initialization, each displaypage instance fetches its associated data from the datasource connection updating its internal state. At this point the MatrixClient reads the display configuration from the datasource, writes a 'startup' record to the datasource, and begins cycling through the display types (as defined in the display config).  To keep the data refreshed, the client subscribes to the Redis 'update' channel, and calls each displaypage instance when new data is posted for its data type.
    ```
    [Microservice] → [Postgres]
               ↘︎      ↘︎
@@ -38,12 +38,12 @@
 ### JavaScript
 
 1. [NodeAPIServer](https://github.com/dekeyrej/nodeapiserver) - on startup, the API server reads data from the PostgreSQL database to initialize its internal state. Subscribing to the Redis 'update' channel, it fetches updated data from the database when notified that new data is available. It services API calls based on its internal state. It also provides a downstream Server-Side Event (SSE) endpoint to notify API consumers when updates occur.
-2. [Web Display](https://github.com/dekeyrej/nodewebdisplay) - a REACT 'App' that displays one of its views of data gathered from the API Server, currently:
+2. [Web Display](https://github.com/dekeyrej/nodewebdisplay) - a REACT 'App' that displays data gathered from the API Server, currently:
    - Environment (Air Quality, Current Conditions, Hourly Forecast and Daily Forecast
    - MLB shows scheduled, in-progress, and completed games for the day
    - NFL  shows scheduled, in-progress, and completed games for the week
    
-   The WebDisplay subscribes to the SSE endpoint provided by the API server, and dynamically updates the display currently in view
+     WebDisplay is SSE-enabled and supports live updates by data type.
 
    ### GitHub Integration
 
