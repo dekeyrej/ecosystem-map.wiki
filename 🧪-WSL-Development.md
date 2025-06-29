@@ -34,7 +34,7 @@ This setup made local test clusters simple—until resource constraints from ope
 ## 📡 Bridging the Worlds
 | Source | Target | Method | 
 |---|---|---|
-| WSL (Ubuntu) | Multipass VMs | Ansible (local transport) | 
+| WSL (Ubuntu) | Multipass VMs | [Ansible](https://github.com/dekeyrej/ecosystem-map/wiki/%F0%9F%A7%B0-Ansible-Roles-&-Orchestration-Strategy) (local transport) | 
 | WSL | Proxmox (via Mirkwood) | Ansible + kubeconfig | 
 | Multipass → Proxmox | Future idea: export snapshots or config with Ansible & cloud-init |  | 
 
