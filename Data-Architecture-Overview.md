@@ -23,6 +23,8 @@ A high-level overview of how data flows through my ecosystem: ingestion, storage
 React component fetches & re-renders
 ```
 
+![Current Pipeline](diagrams/data_flow.svg)
+
 ## 🧩 Tech Stack Highlights
 - React + Bootstrap + Custom modules
 - Redis pub/sub messaging for push efficiency
