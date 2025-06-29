@@ -56,3 +56,17 @@ Here’s a condensed view of a production deploy flow:
 ```
 
 With just a tweak to inventory and vars, the same flow can target staging or multipass.
+
+## 🧬 Deployed Services via Ansible
+
+Roles manage deployment for a host of services, including:
+
+Stack | Components | Purpose
+--- | --- | ---
+MTIG | Mosquitto, Telegraf, InfluxDB, Grafana | Metrics ingestion, visualization, and MQTT-based data transport
+nodeapi | Custom service endpoints | Provides API data streams to webdisplay and SSE consumers
+webdisplay | Frontend components | Real-time environmental dashboard & visualizers
+Postgres/Redis | Backing data stores | Persistent state and message brokering
+
+
+These get rolled out identically to either staging or production depending on inventory targeting—and tie into your SecretManager flow for secure config
