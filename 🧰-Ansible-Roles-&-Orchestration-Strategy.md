@@ -68,5 +68,21 @@ nodeapi | Custom service endpoints | Provides API data streams to webdisplay and
 webdisplay | Frontend components | Real-time environmental dashboard & visualizers
 Postgres/Redis | Backing data stores | Persistent state and message brokering
 
-
 These get rolled out identically to either staging or production depending on inventory targeting—and tie into your SecretManager flow for secure config
+
+## 📡 MTIG: Metrics & Messaging Stack
+MTIG stands for <strong>Mosquitto–Telegraf–InfluxDB–Grafana</strong>, a telemetry powerhouse delivering real-time observability and visualization across the stack. Deployed via Ansible with the same flexibility as the rest of the system, it connects your environment's sensors, stats, and stories.
+
+Component | Role
+|--- | ---|
+Mosquitto | Lightweight MQTT broker for sensor/event ingest
+Telegraf | Agent for gathering & transforming data from MQTT, system metrics, and external APIs
+InfluxDB | Time-series database for fast, durable metric storage
+Grafana | Dashboard layer—visualizes everything from AQI to system perf
+
+All of these can run on metal, VM, or containerized infrastructure, provisioned by the same playbooks used throughout Lothlórien and Mirkwood. They're loosely coupled and easily extended (e.g. add <code>Prometheus</code> or Grafana Loki for log streams).
+
+Future ideas:
+- 📈 Sensor → MQTT → Telegraf → Influx → Live Grafana dashboard loop
+- 🧪 Run shadow MTIG instance in Mirkwood with mocked inputs for validation
+- 🔒 Bind secret-sourced credentials and retention configs with `secretmanager`
