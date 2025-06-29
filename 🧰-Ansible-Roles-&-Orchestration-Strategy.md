@@ -6,7 +6,8 @@ Everything is declarative, composable, and target-agnostic. Whether deploying to
 - 💻 Multipass VM
 - 📦 Proxmox VM
 - 📦 Proxmox LXC container
-...the same roles apply. Inventory determines the what, playbooks coordinate the how.
+
+After provisioning, the same roles apply. Inventory determines the what, playbooks coordinate the how.
 
 ## 📁 Role Structure
 | Role | Purpose | 
@@ -30,14 +31,14 @@ All roles are idempotent and support testing in either Mirkwood (staging) or Lot
 
 
 ## 🧪 Testing Workflows
-You used to spin up clusters under WSL using multipass + microk8s for quick dev/test loops. Now with Iluvatar's Proxmox resources available, Mirkwood acts as the live playground.
+You used to spin up clusters under [WSL using multipass + microk8s](https://github.com/dekeyrej/ecosystem-map/wiki/%F0%9F%A7%AA-WSL-Development) for quick dev/test loops. Now with Iluvatar's Proxmox resources available, Mirkwood acts as the live playground.
 All Ansible playbooks work seamlessly against any of:
 - WSL (via localhost transport)
 - Multipass VMs (via SSH)
 - Proxmox VMs/CTs (via standard inventory)
 
 ## 🔐 Secrets & Bootstrapping
-Secrets are handled by the secretmanager project, which pulls Vault-encrypted secrets into services via ephemeral authentication. These roles inject secrets as part of application provisioning and config generation.
+Secrets are handled by the secretmanager project, which pulls Vault-encrypted secrets into services via ephemeral authentication. These roles [inject secrets](https://github.com/dekeyrej/ecosystem-map/wiki/Secrets-&-Config) as part of application provisioning and config generation.
 See: [🔐 Secrets & Config](https://github.com/dekeyrej/ecosystem-map/wiki/%F0%9F%94%90-Secrets-&-Config)
 
 ## 🏗 Example Playbook
