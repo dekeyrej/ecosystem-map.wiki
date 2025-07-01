@@ -22,8 +22,12 @@ A high-level overview of how data flows through my ecosystem: ingestion, storage
     ↓
 React component fetches & re-renders
 ```
-
+As-Is Data Flow:
 ![Current Pipeline](https://github.com/dekeyrej/ecosystem-map/blob/main/diagrams/as-is_data_flow.svg)
+
+To-be Data Flow:
+![Future Pipeline](https://github.com/dekeyrej/ecosystem-map/blob/main/diagrams/to-be_data_flow.svg)
+
 
 ## 🧩 Tech Stack Highlights
 - React + Bootstrap + Custom modules
