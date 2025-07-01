@@ -28,6 +28,25 @@ As-Is Data Flow:
 To-be Data Flow:
 ![Future Pipeline](https://github.com/dekeyrej/ecosystem-map/blob/main/diagrams/to-be_data_flow.svg)
 
+To-Be Data Flow:
+```mermaid
+flowchart LR
+    A(Microservice) -->|PUBLISH 'rich'| B(Redis)
+    B -->|SUBSCRIBE 'rich'| C(KV Updater)
+    C -->|UPDATE KV state| B
+    B -->|SUBSCRIBE 'rich'| D(nodeapiserver)
+    D -->|READ KV state| B
+    D -->|'rich' SSE| E(webdisplay)
+    D -->|'rich' SSE| F(matrixclient)
+    style A fill:#06f
+    style B fill:#f00
+    style C fill:#aa9
+    style D fill:#0f0
+    style E fill:#0af
+    style F fill:#999
+```
+
+
 
 ## 🧩 Tech Stack Highlights
 - React + Bootstrap + Custom modules
