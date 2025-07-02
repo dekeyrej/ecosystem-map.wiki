@@ -25,8 +25,32 @@ React component fetches & re-renders
 As-Is Data Flow:
 ![Current Pipeline](https://github.com/dekeyrej/ecosystem-map/blob/main/diagrams/as-is_data_flow.svg)
 
-To-be Data Flow:
+To-Be Data Flow:
 ![Future Pipeline](https://github.com/dekeyrej/ecosystem-map/blob/main/diagrams/to-be_data_flow.svg)
+
+To-Be Sequence Diagram:
+```mermaid
+sequenceDiagram
+    participant Microservice
+    participant Redis  as Redis 🧠
+    participant Redis Snapshot
+    participant KV Updater
+    participant APIserver
+    participant Web/Matrix Client
+    Redis Snapshot->>+Redis: Load Snapshot
+    APIserver->>+Redis: Read KV state (startup only)
+    KV Updater->>+Redis: SUBSCRIBE 'update:{rich}'
+    APIserver->>+Redis: SUBSCRIBE 'update:{rich}'
+    APIserver->>+Web/Matrix Client: READ State
+    Web/Matrix Client->>+APIserver: REQUEST SSE
+    Microservice->>+Redis: PUBLISH 'update:{rich}'
+    Redis->>+KV Updater: REPUBLISH 'update:{rich}'
+    note over APIserver,Web/Matrix Client: SSE stream remains open until disconnect
+    KV Updater->>+Redis: WRITE KV Update
+    Redis->>+Redis Snapshot: WRITE Snapshot
+    Redis->>+APIserver: REPUBLISH 'update:{rich}'
+    APIserver->>+Web/Matrix Client: SEND SSE
+```
 
 ## 🧩 Tech Stack Highlights
 - React + Bootstrap + Custom modules
