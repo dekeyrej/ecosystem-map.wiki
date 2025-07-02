@@ -33,10 +33,10 @@ To-Be Sequence Diagram:
 sequenceDiagram
     participant Microservice
     participant Redis  as Redis 🧠
-    participant Redis Snapshot
-    participant KV Updater
-    participant APIserver
-    participant Web/Matrix Client
+    participant Redis Snapshot as ⬆️ Redis Snapshot
+    participant KV Updater as 🔁 KV Updater
+    participant APIserver as 🖥️ APIserver
+    participant Web/Matrix Client as 🌐 Web/Matrix Client
     Redis Snapshot->>+Redis: Load Snapshot
     APIserver->>+Redis: Read KV state (startup only)
     KV Updater->>+Redis: SUBSCRIBE 'update:{rich}'
