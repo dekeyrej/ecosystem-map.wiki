@@ -64,3 +64,34 @@ sequenceDiagram
 - 🔔 Decoupled updates: Redis notifies without blocking
 - ♻️ Resilient render: display updates gracefully if data is delayed or unavailable
 - 🎨 Expression-ready: dashboard supports curated, modular content including Moon phases, AQI, game stats, and more
+
+## Project Plan:
+```mermaid
+---
+config:
+  kanban:
+---
+kanban
+  [Todo]
+    id1[ServerPage: Publish full message via Redis]@{priority: "High"}
+    id2[ServerPage: Remove DataSource]@{priority: "Medium"}
+    id3[ServerPage: Read update period from YAML deployment environment]@{priority: "Low"}
+    id4[ServerPage: Read Health Check port number from secrets]@{priority: "Low"}
+    id5[KV Updater: Create new app to subscribe to updates, and post to KV]@{priority: "High"}
+    id6[NodeAPI: Read State from KV]@{priority: "High"}
+    id7[NodeAPI: Read full message, update internal state]@{priority: "High"}
+    id8[NodeAPI: Send full message via SSE]@{priority: "High"}
+    id9[NodeAPI: Remove PostgreSQL handler]@{priority: "Low"}
+    id10[WebDisplay: Swicth to a shared eventSource for SSE]@{priority: "High"}
+    id11[WebDisplay: Process updates from SSE]@{priority: "High"}
+    id12[MatrixClient: Process Startup from NodeAPI]@{priority: "High"}
+    id13[MatrixClient: Subscribe to SSE/Process Updates via SSE]@{priority: "High"}
+    id14[MatrixClient: Remove DataSource]@{priority: "Low"}
+    id15[MatrixClient: Remove Redis connection]@{priority: "Low"}
+    id16[DisplayPage: Remove DataSource]@{priority: "Low"}
+  [In progress]
+    id0[Prototype Pub Full message, Receive Full message, write KV, read KV]@{priority: "High"}
+  [Ready for unit test]
+  [Ready for test cluster deployment]
+  [Done]
+```
