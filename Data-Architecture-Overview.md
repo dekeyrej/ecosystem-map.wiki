@@ -90,8 +90,8 @@ kanban
     id15[MatrixClient: Remove Redis connection]@{priority: "Low"}
     id16[DisplayPage: Remove DataSource]@{priority: "Low"}
   [In progress]
-    id0[Prototype Pub Full message, Receive Full message, write KV, read KV]@{priority: "High"}
   [Ready for unit test]
   [Ready for test cluster deployment]
   [Done]
+    id0[Prototype Pub Full message, Receive Full message, write KV, read KV]@{priority: "High"}
 ```
