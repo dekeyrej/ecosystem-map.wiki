@@ -39,7 +39,7 @@ All Ansible playbooks work seamlessly against any of:
 
 ## 🔐 Secrets & Bootstrapping
 Secrets are handled by the secretmanager project, which pulls Vault-encrypted secrets into services via ephemeral authentication. These roles [inject secrets](https://github.com/dekeyrej/ecosystem-map/wiki/Secrets-&-Config) as part of application provisioning and config generation.
-See: [🔐 Secrets & Config](https://github.com/dekeyrej/ecosystem-map/wiki/%F0%9F%94%90-Secrets-&-Config)
+See: [🔐 Secrets & Config](https://github.com/dekeyrej/ecosystem-map/wiki/Secrets-&-Config)
 
 ## 🏗 Example Playbook
 Here’s a condensed view of a production deploy flow:
