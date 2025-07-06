@@ -73,6 +73,14 @@ config:
 ---
 kanban
   [Todo]
+    id10[WebDisplay: Swicth to a shared eventSource for SSE]@{priority: "High"}
+    id11[WebDisplay: Process updates from SSE]@{priority: "High"}
+  [In progress]
+    id12[MatrixClient: Process Startup from NodeAPI]@{priority: "High"}
+    id13[MatrixClient: Subscribe to SSE/Process Updates via SSE]@{priority: "High"}
+    id14[MatrixClient: Remove DataSource]@{priority: "Low"}
+    id15[MatrixClient: Remove Redis connection]@{priority: "Low"}
+  [Ready for unit test]
     id1[ServerPage: Publish full message via Redis]@{priority: "High"}
     id2[ServerPage: Remove DataSource]@{priority: "Medium"}
     id3[ServerPage: Read update period from YAML deployment environment]@{priority: "Low"}
@@ -82,15 +90,7 @@ kanban
     id7[NodeAPI: Read full message, update internal state]@{priority: "High"}
     id8[NodeAPI: Send full message via SSE]@{priority: "High"}
     id9[NodeAPI: Remove PostgreSQL handler]@{priority: "Low"}
-    id10[WebDisplay: Swicth to a shared eventSource for SSE]@{priority: "High"}
-    id11[WebDisplay: Process updates from SSE]@{priority: "High"}
-    id12[MatrixClient: Process Startup from NodeAPI]@{priority: "High"}
-    id13[MatrixClient: Subscribe to SSE/Process Updates via SSE]@{priority: "High"}
-    id14[MatrixClient: Remove DataSource]@{priority: "Low"}
-    id15[MatrixClient: Remove Redis connection]@{priority: "Low"}
     id16[DisplayPage: Remove DataSource]@{priority: "Low"}
-  [In progress]
-  [Ready for unit test]
   [Ready for test cluster deployment]
   [Done]
     id0[Prototype Pub Full message, Receive Full message, write KV, read KV]@{priority: "High"}
