@@ -30,11 +30,12 @@ sequenceDiagram
     Web/Matrix Client->>+APIserver: REQUEST SSE
     Microservice->>+Redis: PUBLISH 'update:{rich}'
     Redis->>+KV Updater: REPUBLISH 'update:{rich}'
-    note over APIserver,Web/Matrix Client: SSE stream remains open until disconnect
+    note over APIserver,Web/Matrix Client: SSE streams until disconnect
     KV Updater->>+Redis: WRITE KV Update
     Redis->>+Redis Snapshot: WRITE Snapshot
     Redis->>+APIserver: REPUBLISH 'update:{rich}'
     APIserver->>+Web/Matrix Client: SEND SSE
+    note over Redis, Redis Snapshot: Internal to Redis
 ```
 
 ## 🧩 Tech Stack Highlights
@@ -61,22 +62,24 @@ kanban
     id10[WebDisplay: Swicth to a shared eventSource for SSE]@{priority: "High"}
     id11[WebDisplay: Process updates from SSE]@{priority: "High"}
   [In progress]
+    id12[MatrixClient: Process Startup from NodeAPI]@{priority: "High"}
+    id13[MatrixClient: Subscribe to SSE/Process Updates via SSE]@{priority: "High"}
+    id14[MatrixClient: Remove DataSource]@{priority: "Low"}
+    id15[MatrixClient: Remove Redis connection]@{priority: "Low"}
   [Ready for unit test]
+    id6[NodeAPI: Read State from KV]@{priority: "High"}
+    id7[NodeAPI: Read full message, update internal state]@{priority: "High"}
+    id8[NodeAPI: Send full message via SSE]@{priority: "High"}
+    id9[NodeAPI: Remove PostgreSQL handler]@{priority: "Low"}
   [Test cluster deployment]
     id1[ServerPage: Publish full message via Redis]@{priority: "High"}
     id2[ServerPage: Remove DataSource]@{priority: "Medium"}
     id3[ServerPage: Read update period from YAML deployment environment]@{priority: "Low"}
     id4[ServerPage: Read Health Check port number from secrets]@{priority: "Low"}
     id5[KV Updater: Create new app to subscribe to updates, and post to KV]@{priority: "High"}
-    id6[NodeAPI: Read State from KV]@{priority: "High"}
-    id7[NodeAPI: Read full message, update internal state]@{priority: "High"}
-    id8[NodeAPI: Send full message via SSE]@{priority: "High"}
-    id9[NodeAPI: Remove PostgreSQL handler]@{priority: "Low"}
-    id12[MatrixClient: Process Startup from NodeAPI]@{priority: "High"}
-    id13[MatrixClient: Subscribe to SSE/Process Updates via SSE]@{priority: "High"}
-    id14[MatrixClient: Remove DataSource]@{priority: "Low"}
-    id15[MatrixClient: Remove Redis connection]@{priority: "Low"}
     id16[DisplayPage: Remove DataSource]@{priority: "Low"}
   [Done]
     id0[Prototype Pub Full message, Receive Full message, write KV, read KV]@{priority: "High"}
 ```
+
+*Note:* kanban _state_ is for illustrative purposes.  *All tasks* are actually complete.
