@@ -10,7 +10,27 @@ A high-level overview of how data flows through my ecosystem: ingestion, storage
 
 ## 📡 Real-Time Pipeline
 
-Data Flow:
+Data Flow (Blue links are one time at start-up only):
+```mermaid
+flowchart LR
+  subgraph Kubernetes
+    Microservice -- PUB update --> Redis
+    Redis -- SUB update --> KV-Updater
+    KV-Updater -- WRITE KV --> Redis
+    Redis -- SUB update --> APIServer
+    APIServer -- READ KV --> Redis
+  end
+  Client -- READ API --> APIServer
+  APIServer -- SSE update --> Client
+style Microservice fill:#08f,color:#fff
+style Redis fill:#e22,color:#fff
+style KV-Updater fill:#eea,color:#000
+style APIServer fill:#3d3,color:#fff
+style Client fill:#fe1,color:#000
+style Kubernetes fill:#fff,stroke:eea,stroke-width:1px,color:#444
+linkStyle 4,5 stroke:#00F,color:blue
+```
+
 ![Future Pipeline](https://github.com/dekeyrej/ecosystem-map/blob/main/diagrams/to-be_data_flow.svg)
 
 Sequence Diagram:
